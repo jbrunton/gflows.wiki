@@ -1,5 +1,3 @@
-# Configuration
-
 The config file (`.gflows/config.yml`) can be edited to configure validation and jsonnet options. The options look like this:
 
 ```yaml
