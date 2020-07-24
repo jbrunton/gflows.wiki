@@ -12,6 +12,10 @@ To make the process of refactoring easier, you can run the `watch` command (whic
     Checking my-workflow ... UP TO DATE
 ```
 
-If you [install bat](https://github.com/sharkdp/bat) then the diff will include syntax highlighting. For example:
+For example:
+
+![Example refactor](https://raw.githubusercontent.com/jbrunton/gflows/develop/refactor.gif)
+
+If you [install bat](https://github.com/sharkdp/bat) then the diff will include syntax highlighting:
 
 ![Example output from check command](https://raw.githubusercontent.com/jbrunton/gflows/develop/workflow-diff.png)
