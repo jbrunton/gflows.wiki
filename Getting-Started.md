@@ -68,3 +68,7 @@ If it fails any of the validation checks, you'll see clear errors describing the
 ## Refactoring Workflows
 
 GFlows makes it easy to refactor workflows using the chosen template engine. See [Refactoring Workflows](https://github.com/jbrunton/gflows/wiki/Refactoring-Workflows) for more.
+
+## Working with Templates
+
+For more about templating, see [Templates](https://github.com/jbrunton/gflows/wiki/Templates).
