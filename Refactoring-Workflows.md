@@ -1,4 +1,4 @@
-# Refactoring Workflows
+## Refactoring Workflows
 
 One of the joys of a real templating language (whether ytt or jsonnet) is it gives you a whole host of options for refactoring complex workflows.
 
