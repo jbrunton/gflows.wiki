@@ -67,9 +67,11 @@ GFlows will treat `.gflows/workflows/my-workflow` as the template for a workflow
 
 You can also add remote sources:
 
-    templates:
-      libs:
-      - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
+```yaml
+templates:
+  libs:
+  - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
+```
 
 ## Development Tips
 
