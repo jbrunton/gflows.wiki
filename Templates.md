@@ -69,7 +69,7 @@ You can also add remote sources:
 
     templates:
       libs:
-        https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
+      - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
 
 ## Development Tips
 
