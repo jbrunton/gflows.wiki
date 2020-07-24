@@ -67,4 +67,4 @@ If it fails any of the validation checks, you'll see clear errors describing the
 
 ## Refactoring Workflows
 
-GFlows makes it easy to refactor workflows using the chosen template engine. See [REFACTORING](REFACTORING.md) for more.
+GFlows makes it easy to refactor workflows using the chosen template engine. See [Refactoring Workflows](https://github.com/jbrunton/gflows/wiki/Refactoring-Workflows) for more.
