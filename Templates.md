@@ -65,6 +65,12 @@ GFlows will treat `.gflows/workflows/my-workflow` as the template for a workflow
 
     ytt -f .gflows/workflows/my-workflow -f .gflows/workflows/my-lib
 
+You can also add remote sources:
+
+    templates:
+      libs:
+        https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
+
 ## Development Tips
 
 * You can get Jsonnet syntax highlighting and autocomplete in VS Code from the [Jsonnet Language Support](https://marketplace.visualstudio.com/items?itemName=liamdawson.jsonnet-language) extension.
