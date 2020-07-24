@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Installing
 
     go get github.com/jbrunton/gflows
