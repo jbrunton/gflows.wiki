@@ -19,7 +19,7 @@ This generates:
 
 * A workflow called `gflows` defined in `gflows.yml`, which will run against PRs and your main branch to ensure your workflows are kept up to date with their source templates.
 * Some common code factored out into library files in the `config/` and `common/` directories.
-* A `config.yml` file to customize build and validation options (see [Configuration](CONFIGURATION.md) for more details).
+* A `config.yml` file to customize build and validation options (see [Configuration](https://github.com/jbrunton/gflows/wiki/Configuration) for more details).
 
 At this point, you should update the `config/git.yml` file to reference the correct name of your main branch.
 
