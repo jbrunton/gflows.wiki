@@ -1,5 +1,7 @@
 ## Installing
 
+Either download from [Releases](https://github.com/jbrunton/gflows/releases) or install with Go:
+
     go get github.com/jbrunton/gflows
 
 ## Adding GFlows to a repository
