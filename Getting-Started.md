@@ -1,8 +1,10 @@
 ## Installing
 
-Either download from [Releases](https://github.com/jbrunton/gflows/releases) or install with Go:
+To run locally, either download from [Releases](https://github.com/jbrunton/gflows/releases) or install with Go:
 
     go get github.com/jbrunton/gflows
+
+In GitHub workflows you can use the [setup-gflows](https://github.com/jbrunton/setup-gflows) action.
 
 ## Adding GFlows to a repository
 
