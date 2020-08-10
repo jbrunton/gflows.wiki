@@ -4,7 +4,15 @@ To run locally, either download from [Releases](https://github.com/jbrunton/gflo
 
     go get github.com/jbrunton/gflows
 
-In GitHub workflows you can use the [setup-gflows](https://github.com/jbrunton/setup-gflows) action.
+You can also install in GitHub workflows using the [setup-gflows](https://github.com/jbrunton/setup-gflows) action:
+
+```yaml
+steps:
+- uses: jbrunton/setup-gflows@v1
+  with:
+    token: ${{ secrets.GITHUB_TOKEN }}
+- run: gflows check
+```
 
 ## Adding GFlows to a repository
 
