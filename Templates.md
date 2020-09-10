@@ -10,6 +10,20 @@ The workflow name will be derived from the jsonnet file name. For example, a tem
 
 As with Jsonnet, library (.libsonnet) files can be added anywhere to the file system and referenced with relative paths.
 
+### Serialization
+
+By default Jsonnet outputs JSON, but it includes the [std.manifestYamlDoc](https://jsonnet.org/ref/stdlib.html#manifestYamlDoc) library function to output YAML. To generate a workflow, you need to use this to generate the output:
+
+```
+local workflow = {
+  jobs: [
+    // ...
+  ]
+};
+
+std.manifestYamlDoc(workflow)
+```
+
 ### Library files
 
 To add library files or directories to the JPATH, add a `templates.libs` field to `.gflows/config.yml`:
