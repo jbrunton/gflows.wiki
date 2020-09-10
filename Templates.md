@@ -14,7 +14,7 @@ As with Jsonnet, library (.libsonnet) files can be added anywhere to the file sy
 
 By default Jsonnet outputs JSON, but it includes the [std.manifestYamlDoc](https://jsonnet.org/ref/stdlib.html#manifestYamlDoc) library function to output YAML. To generate a workflow, you need to use this to generate the output:
 
-```
+```jsonnet
 local workflow = {
   jobs: [
     // ...
