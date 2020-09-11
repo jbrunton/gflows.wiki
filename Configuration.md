@@ -42,5 +42,4 @@ templates:
   #   - vendor
   libs:
   - workflows/common
-  - workflows/lib
 ```
