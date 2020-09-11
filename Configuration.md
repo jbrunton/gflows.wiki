@@ -31,15 +31,27 @@ workflows:
 templates:
   # The templating engine to use (either ytt or jsonnet)
   engine: ytt
-  # Additional paths to search for libraries.
-  #
-  # For ytt, these paths are passed as files (i.e. the -f flag) to ytt. Note that it's important to
-  # add all ytt library files here or they may be treated as workflows.
-  #
-  # For jsonnet, libs are treated as jpaths. For example, if you use jsonnet-bundler to add
-  # library files to .gflows/vendor, add them like this:
-  #   libs:
-  #   - vendor
-  libs:
-  - workflows/common
+
+  # Default options for templates
+  defaults:
+
+    # Additional paths to search for libraries.
+    #
+    # For ytt, these paths are passed as files (i.e. the -f flag) to ytt. Note that it's important to
+    # add all ytt library files here or they may be treated as workflows.
+    #
+    # For jsonnet, libs are treated as jpaths. For example, if you use jsonnet-bundler to add
+    # library files to .gflows/vendor, add them like this:
+    #   libs:
+    #   - vendor
+    libs:
+    - workflows/common
+
+  # Overrides for specific workflows
+  overrides:
+    # For example, this overrides the template options for my-workflow
+    my-workflow:
+      # Add my-lib to templates for my-workflow. Note this is added to the default libs list.
+      libs:
+      - my-lib
 ```
