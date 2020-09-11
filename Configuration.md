@@ -22,7 +22,7 @@ workflows:
         # Default: true
         enabled: true
   # Overrides for specific workflows
-  workflows:
+  overrides:
     # For example, this overrides the schema options for my-workflow
     my-workflow:
       checks:
