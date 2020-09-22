@@ -24,7 +24,7 @@ local workflow = {
 std.manifestYamlDoc(workflow)
 ```
 
-### Library files
+### Jsonnet library files
 
 To add library files or directories to the JPATH, add a `templates.libs` field to `.gflows/config.yml`:
 
@@ -59,7 +59,7 @@ GFlows will treat `.gflows/workflows/my-workflow` as the template for a workflow
 
     ytt -f .gflows/workflows/my-workflow
 
-### Library files
+### Ytt library files
 
 If you want to add library files (i.e. files which are are used by multiple workflows but which shouldn't be treated as workflow templates themselves), you can do that with the `templates.libs` property in `.gflows/config.yml`:
 
