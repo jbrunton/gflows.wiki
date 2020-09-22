@@ -1,4 +1,4 @@
-In addition to the native options for sharing code provided by Jsonnet and Ytt, GFlows provides a library format which lets you easily share library files in a single repo. The main advantages of a GFlows Library package are:
+In addition to the native options for sharing code provided by Jsonnet and Ytt, GFlows provides a library format which lets you easily share library files between repos. The main advantages of a GFlows Library package are:
 
 1. Compared to using Jsonnet's [Jsonnet Bundler](https://github.com/jbrunton/gflows/wiki/Templates#using-jsonnet-bundler), a GFlows Library is lightweight, not requiring local bundles to be committed to source or any additional tools.
 
