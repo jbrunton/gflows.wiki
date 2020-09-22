@@ -36,9 +36,15 @@ templates:
 
 This is equivalent to `jsonnet -J path/to/my/lib`.
 
-### Using jsonnet-bundler
+### Remote libraries
 
-If you use jsonnet as the templating engine and want to extract templates into a separate repository then the recommended approach is to use [jsonnet-bundler](https://github.com/jsonnet-bundler/jsonnet-bundler).
+#### With GFLows Libraries
+
+The easiest way of adding remote libraries is to use the [GFlows Libraries](https://github.com/jbrunton/gflows/wiki/GFlows-Libraries) format.
+
+#### Jsonnet Bundler
+
+Another option is to use [jsonnet-bundler](https://github.com/jsonnet-bundler/jsonnet-bundler). This is the native Jsonnet approach and it has some advantages (such as versioning), but it may be heavyweight compared to GFlows Libraries.
 
 Any additional library paths should be added to the `templates.libs` list in the config file. These paths may be relative, so, for example, if you install dependencies into `.jflows/vendor`, then your config may look like this:
 
@@ -79,13 +85,15 @@ GFlows will treat `.gflows/workflows/my-workflow` as the template for a workflow
 
     ytt -f .gflows/workflows/my-workflow -f .gflows/workflows/my-lib
 
-You can also add remote sources:
+You can also add remote files:
 
 ```yaml
 templates:
   libs:
   - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
 ```
+
+If you wish to add remote libraries that span multiple files, you may wish to consider using [GFlows Libraries](https://github.com/jbrunton/gflows/wiki/GFlows-Libraries).
 
 ## Development Tips
 
