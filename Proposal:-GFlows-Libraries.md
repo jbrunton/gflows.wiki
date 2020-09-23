@@ -1,0 +1,54 @@
+# Currently implemented
+
+Per [[GFlows Libraries|GFlows-Libraries]], a library currently adds a directory of library files to the build path:
+
+```json
+{
+  "libs": [
+    "my-lib/steps.jsonnet"
+  ]
+}
+```
+
+# Support for workflows
+
+The current implementation allows for library files to be added but not for workflows themselves to be added by libraries. To add support for this, a new loading mechanism is required.
+
+## Option 1: treat all load paths the same
+
+For Jsonnet this means:
+
+1. All .jsonnet files are treated as workflows.
+2. All .libsonnet files can be imported by their relative name (e.g. `import "my-lib/steps.jsonnet"`).
+
+For Ytt this means:
+
+1. All directories containing yml files are considered workflow templates UNLESS they are added as a library. Without specific support, this would have to be done manually by the user in the config.yml (which would run counter to the goal of keeping internal library implementation details hidden).
+
+## Option 2: distinguish between libs and other files in the manifest
+
+This could be done in the manifest:
+
+```json
+{
+  "workflows": [
+    "my-lib/workflow/config.yml",
+    "my-lib/workflow/git.yml"
+  ],
+  "libs": [
+    "my-lib/common/foo.yml"
+  ]
+}
+```
+
+For Jsonnet, this distinction is a little arbitrary, and if we provide separate `libs` and `workflows` sections in the manifest, then behavior would likely be one of the following:
+
+1. Don't distinguish between `workflows` and `libs`, i.e. .libsonnet files in `workflows` would be loaded as library files, and .jsonnet files in `libs` would be treated as workflows.
+2. Enforce .jsonnet files in workflows, and .libsonnet files in libs (error otherwise).
+
+Open question: does it make sense to implement a standardized workflows/libs directory structure for both local workflows and libraries, such that:
+
+* All files in `workflows` are considered to be workflow candidates.
+* All files in `libs` are added to load path, but are not considered as workflow templates.
+
+This would have the advantage for the Ytt engine that the user won't have to manually add dir paths to the config.yml file.
