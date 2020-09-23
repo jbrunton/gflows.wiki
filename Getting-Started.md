@@ -31,7 +31,7 @@ This generates:
 
 * A workflow called `gflows` defined in `gflows.yml`, which will run against PRs and your main branch to ensure your workflows are kept up to date with their source templates.
 * Some common code factored out into library files in the `config/` and `common/` directories.
-* A `config.yml` file to customize build and validation options (see [Configuration](https://github.com/jbrunton/gflows/wiki/Configuration) for more details).
+* A `config.yml` file to customize build and validation options (see [[Configuration|Configuration]] for more details).
 
 At this point, you should update the `common/git.jsonnet` (Jsonnet) or `common/values.yml` (Ytt) file to reference the correct name of your main branch.
 
@@ -84,8 +84,8 @@ If it fails any of the validation checks, you'll see clear errors describing the
 
 ## Refactoring Workflows
 
-GFlows makes it easy to refactor workflows using the chosen template engine. See [Refactoring Workflows](https://github.com/jbrunton/gflows/wiki/Refactoring-Workflows) for more.
+GFlows makes it easy to refactor workflows using the chosen template engine. See [[Refactoring Workflows|Refactoring-Workflows]] for more.
 
 ## Working with Templates
 
-For more about templating, see [Templates](https://github.com/jbrunton/gflows/wiki/Templates).
+For more about templating, see [[Templates|Templates]].
