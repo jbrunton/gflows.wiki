@@ -46,9 +46,20 @@ For Jsonnet, this distinction is a little arbitrary, and if we provide separate 
 1. Don't distinguish between `workflows` and `libs`, i.e. .libsonnet files in `workflows` would be loaded as library files, and .jsonnet files in `libs` would be treated as workflows.
 2. Enforce .jsonnet files in workflows, and .libsonnet files in libs (error otherwise).
 
-Open question: does it make sense to implement a standardized workflows/libs directory structure for both local workflows and libraries, such that:
+## Option 3: Implement a standardized workflows/libs directory structure for both local workflows and libraries
+
+In this case:
 
 * All files in `workflows` are considered to be workflow candidates.
 * All files in `libs` are added to load path, but are not considered as workflow templates.
 
 This would have the advantage for the Ytt engine that the user won't have to manually add dir paths to the config.yml file.
+
+Such a manifest wouldn't need separate libs and workflows files (though the file structure might be checked to ensure all files are added under these directories):
+
+```json
+"files": [
+  "libs/my-lib/config.yml",
+  "workflows/my-workflow/config.yml"
+]
+```
