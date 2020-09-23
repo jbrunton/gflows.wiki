@@ -1,8 +1,8 @@
 In addition to the native options for sharing code provided by Jsonnet and Ytt, GFlows provides a library format which lets you easily share library files between repos. The main advantages of a GFlows Library package are:
 
-1. Compared to using Jsonnet's [Jsonnet Bundler](https://github.com/jbrunton/gflows/wiki/Templates#using-jsonnet-bundler), a GFlows Library is lightweight, not requiring local bundles to be committed to source or any additional tools.
+1. Compared to using Jsonnet's [[Jsonnet Bundler|Templates#jsonnet-bundler]], a GFlows Library is lightweight, not requiring local bundles to be committed to source or any additional tools.
 
-2. YTT lets you list [individual remote files](https://github.com/jbrunton/gflows/wiki/Templates#ytt-library-files), but this means you need to know the structure of the library you're using. If it gets broken up into additional files or files get renamed, then the links you're using in your workflow config will break. GFlows Libraries do not require this working knowledge of the library structure.
+2. YTT lets you list [[individual remote files|Templates#ytt-library-files]], but this means you need to know the structure of the library you're using. If it gets broken up into additional files or files get renamed, then the links you're using in your workflow config will break. GFlows Libraries do not require this working knowledge of the library structure.
 
 ## Creating a GFlows Library
 
