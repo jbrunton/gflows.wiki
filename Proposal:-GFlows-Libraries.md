@@ -16,6 +16,8 @@ The current implementation allows for library files to be added but not for work
 
 ## Option 1: treat all load paths the same
 
+i.e. for each load path (local or library) consistently apply the same algorithm to determine workflow templates.
+
 For Jsonnet this means:
 
 1. All .jsonnet files are treated as workflows.
