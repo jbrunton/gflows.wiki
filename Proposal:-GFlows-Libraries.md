@@ -103,7 +103,7 @@ local lib = import 'local-lib.libsonnet'
 {
   "files": [
     "workflows/lib-workflow.jsonnet",
-    "my-lib/my-lib.libsonnet"
+    "libs/my-lib/my-lib.libsonnet"
   ]
 }
 ```
