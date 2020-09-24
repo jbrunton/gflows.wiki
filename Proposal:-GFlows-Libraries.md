@@ -75,3 +75,42 @@ To implement, define the following:
 * Workflow Sources. All files (including workflow templates and library files) used to generate workflows. In the case of library files, they will be downloaded and the local, temp files will be considered the sources. It is necessary to distinguish between:
 ** Local Workflow Sources (those which are defined locally, and which should be watched for changes).
 ** Remote Workflow Sources (those which are defined in remote libs, and which should not be watched for changes).
+
+## Jsonnet Example
+
+`config.yml`:
+```yaml
+engine: jsonnet
+templates:
+  defaults:
+    libs:
+    - https://example.com/my-lib.gflowslib
+  my-workflow:
+    libs:
+    - https://example.com/other-lib.gflowslib
+```
+
+`workflows/my-workflow.jsonnet`:
+```jsonnet
+// ...
+```
+
+`https://example.com/my-lib.gflowslib`:
+```json
+{
+  "files": [
+    "workflows/lib-workflow.jsonnet",
+    "my-lib/my-lib.libsonnet"
+  ]
+}
+```
+
+`https://example.com/other-lib.gflowslib`:
+```json
+{
+  "files": [
+    "workflows/lib-workflow.jsonnet",
+    "libs/my-lib.libsonnet"
+  ]
+}
+```
