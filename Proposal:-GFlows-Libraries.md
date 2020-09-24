@@ -109,8 +109,8 @@ templates:
 ```json
 {
   "files": [
-    "workflows/lib-workflow.jsonnet",
-    "libs/my-lib.libsonnet"
+    "libs/other-lib/foo.libsonnet",
+    "libs/other-lib/bar.libsonnet"
   ]
 }
 ```
