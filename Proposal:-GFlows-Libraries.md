@@ -88,6 +88,12 @@ To implement, define the following:
     * the `libs/` directory is added to the template engine path.
 * A library is valid if all files listed start with either "workflows/" or "libs/". Any other directory structure produces an error.
 
+General algorithm:
+
+1. Traverse all library paths (including for specific workflows) and, if they are GFlows Libraries, add the library to the environment and to the GFLOWS_PATH.
+2. Define workflow templates based on the `workflows/` directories in each GFLOWS_PATH.
+3. For each workflow, add to the template engine load path all paths in the `defaults/libs` list and all paths in the `<workflow>/libs` overrides (replacing library paths with the local directories).
+
 ## Jsonnet Example
 
 `.gflows/config.yml`:
