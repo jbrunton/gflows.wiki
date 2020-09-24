@@ -78,7 +78,7 @@ To implement, define the following:
 
 ## Jsonnet Example
 
-`config.yml`:
+`.gflows/config.yml`:
 ```yaml
 engine: jsonnet
 templates:
@@ -90,12 +90,15 @@ templates:
     - https://example.com/other-lib.gflowslib
 ```
 
-`workflows/my-workflow.jsonnet`:
+- .gflows/workflows/local-lib.libsonnet
+
+- .gflows/workflows/my-workflow.jsonnet:
 ```jsonnet
+local lib = import 'local-lib.libsonnet'
 // ...
 ```
 
-`https://example.com/my-lib.gflowslib`:
+- https://example.com/my-lib.gflowslib:
 ```json
 {
   "files": [
@@ -114,3 +117,14 @@ templates:
   ]
 }
 ```
+
+Generated workflows:
+- .github/workflows/my-workflow.yml
+- .github/workflows/lib-workflow.yml
+
+Sources:
+- .gflows/workflows/local-lib.libsonnet
+- .gflows/workflows/my-workflow.jsonnet
+- <my-lib-temp-dir>/libs/my-lib/my-lib.libsonnet
+- <my-lib-temp-dir>/workflows/lib-workflow.jsonnet
+- etc.
