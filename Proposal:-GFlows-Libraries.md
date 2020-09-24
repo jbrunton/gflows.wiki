@@ -45,7 +45,7 @@ This could be done in the manifest:
 
 For Jsonnet, this distinction is a little arbitrary, and if we provide separate `libs` and `workflows` sections in the manifest, then behavior would likely be one of the following:
 
-1. Don't distinguish between `workflows` and `libs`, i.e. .libsonnet files in `workflows` would be loaded as library files, and .jsonnet files in `libs` would be treated as workflows.
+1. ~~Don't distinguish between `workflows` and `libs`, i.e. .libsonnet files in `workflows` would be loaded as library files, and .jsonnet files in `libs` would be treated as workflows.~~ Actually, this is a useful distinction. Libs would be loaded for all workflows, whereas workflows files would only be considered for workflow templates.
 2. Enforce .jsonnet files in workflows, and .libsonnet files in libs (error otherwise).
 
 ## Option 3: Implement a standardized workflows/libs directory structure for both local workflows and libraries
@@ -66,9 +66,14 @@ Such a manifest wouldn't need separate libs and workflows files (though the file
 ]
 ```
 
+Downsides: manual directory management, additional nested dirs to user to remember about.
+
 # Suggested approach
 
-Option 3 above seems like it may be simplest.
+Option 2 may be simplest, as it distinguishes between workflow and lib folders, but automatically creates the relevant temp dirs for each as needed. That said, it's useful to enforce a particular directory structure (like Rails does), which may suggest Option 3.
+
+
+***
 
 To implement, define the following:
 
@@ -101,7 +106,7 @@ local lib = import 'local-lib.libsonnet'
 - https://example.com/my-lib.gflowslib:
 ```json
 {
-  "files": [
+  "libs": [
     "workflows/lib-workflow.jsonnet",
     "libs/my-lib/my-lib.libsonnet"
   ]
