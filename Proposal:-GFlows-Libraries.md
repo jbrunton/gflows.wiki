@@ -65,3 +65,13 @@ Such a manifest wouldn't need separate libs and workflows files (though the file
   "workflows/my-workflow/config.yml"
 ]
 ```
+
+# Suggested approach
+
+Option 3 above seems like it may be simplest.
+
+To implement, define the following:
+
+* Workflow Sources. All files (including workflow templates and library files) used to generate workflows. In the case of library files, they will be downloaded and the local, temp files will be considered the sources. It is necessary to distinguish between:
+** Local Workflow Sources (those which are defined locally, and which should be watched for changes).
+** Remote Workflow Sources (those which are defined in remote libs, and which should not be watched for changes).
