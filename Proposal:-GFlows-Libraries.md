@@ -119,12 +119,16 @@ local lib = import 'local-lib.libsonnet'
 ```
 
 Generated workflows:
+```
 - .github/workflows/my-workflow.yml
 - .github/workflows/lib-workflow.yml
+```
 
 Sources:
+```
 - .gflows/workflows/local-lib.libsonnet
 - .gflows/workflows/my-workflow.jsonnet
 - <my-lib-temp-dir>/libs/my-lib/my-lib.libsonnet
 - <my-lib-temp-dir>/workflows/lib-workflow.jsonnet
 - etc.
+```
