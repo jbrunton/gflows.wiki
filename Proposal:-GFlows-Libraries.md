@@ -72,6 +72,7 @@ Downsides: manual directory management, additional nested dirs to user to rememb
 
 Option 2 may be simplest, as it distinguishes between workflow and lib folders, but automatically creates the relevant temp dirs for each as needed. That said, it's useful to enforce a particular directory structure (like Rails does), which may suggest Option 3.
 
+Another consideration: it would be useful to minimize additional typing for users of the library, but to require the library name in the import to minimize collisions. For example, a library my-lib.gflowslib with a lib file "common.libsonnet" should be imported from "my-lib/common.libsonnet". (Although, that's only useful for multi-file libs. Given a single file, you might want to be able to just import "my-lib.libsonnet". Perhaps this suggests simply add the libs folder to the path, and let the library author decide on naming/directory structure?)
 
 ***
 
