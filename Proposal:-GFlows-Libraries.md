@@ -79,8 +79,14 @@ Another consideration: it would be useful to minimize additional typing for user
 To implement, define the following:
 
 * Workflow Sources. All files (including workflow templates and library files) used to generate workflows. In the case of library files, they will be downloaded and the local, temp files will be considered the sources. It is necessary to distinguish between:
-** Local Workflow Sources (those which are defined locally, and which should be watched for changes).
-** Remote Workflow Sources (those which are defined in remote libs, and which should not be watched for changes).
+  * Local Workflow Sources (those which are defined locally, and which should be watched for changes).
+  * Remote Workflow Sources (those which are defined in remote libs, and which should not be watched for changes).
+* GFLOWS_PATH is a list of directories to load files from.
+  * By default it includes ".gflows".
+  * For each path in GFLOWS_PATH:
+    * the `workflows/` directory is scanned for workflow templates.
+    * the `libs/` directory is added to the template engine path.
+* A library is valid if all files listed start with either "workflows/" or "libs/". Any other directory structure produces an error.
 
 ## Jsonnet Example
 
