@@ -47,11 +47,19 @@ templates:
     libs:
     - workflows/common
 
+    # Additional GFLows Packages. Note that packages must be defined using the same engine as the config.
+    # For more info, see https://github.com/jbrunton/gflows/wiki/GFlows-Packages
+    dependencies:
+    - https://example/my-package
+
   # Overrides for specific workflows
   overrides:
     # For example, this overrides the template options for my-workflow
     my-workflow:
-      # Add my-lib to templates for my-workflow. Note this is added to the default libs list.
+      # Add ../my-lib directory to templates for my-workflow. Note this is appended to the default libs list.
       libs:
-      - my-lib
+      - ../my-lib
+      # Add other-package as a dependency for my-workflow. Again, this is appended to the default dependencies list.
+      dependencies:
+      - https://example.com/other-package 
 ```
