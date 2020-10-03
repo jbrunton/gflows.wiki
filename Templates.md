@@ -36,6 +36,8 @@ templates:
 
 This is equivalent to `jsonnet -J path/to/my/lib`.
 
+Note: the local `libs` directory will be automatically added to the library search path.
+
 ### Remote libraries
 
 #### With GFLows Packages
@@ -84,6 +86,8 @@ For example, given these files and the above config:
 GFlows will treat `.gflows/workflows/my-workflow` as the template for a workflow `my-workflow.yml`, and the file generated will be equivalent to running ytt manually like this:
 
     ytt -f .gflows/workflows/my-workflow -f .gflows/workflows/my-lib
+
+Note that the local `libs` directory will also be automatically added to the library search path.
 
 You can also add remote files:
 
