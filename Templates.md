@@ -38,9 +38,9 @@ This is equivalent to `jsonnet -J path/to/my/lib`.
 
 ### Remote libraries
 
-#### With GFLows Libraries
+#### With GFLows Packages
 
-The easiest way of adding remote libraries is to use the [[GFlows Libraries|GFlows-Libraries]] format.
+The easiest way of adding remote libraries is to use the [[GFlows Packages|GFlows-Packages]] format.
 
 #### Jsonnet Bundler
 
@@ -93,7 +93,7 @@ templates:
   - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
 ```
 
-If you wish to add remote libraries that span multiple files, you may wish to consider using [[GFlows Libraries|GFlows-Libraries]].
+If you wish to add remote libraries that span multiple files, or to share workflows (not just library files), you may wish to consider using [[GFlows Packages|GFlows-Packages]].
 
 ## Development Tips
 
