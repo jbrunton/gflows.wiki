@@ -14,6 +14,7 @@ A GFlows Package consists of:
 
 ```json
 {
+  "name": "my-lib",
   "files": [
     "workflows/my-lib-workflow.jsonnet",
     "libs/my-lib.libsonnet"
