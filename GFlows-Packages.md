@@ -1,6 +1,6 @@
 In addition to the native options for sharing code provided by Jsonnet and Ytt, GFlows provides a package format which lets you easily share library files and workflows between repos. The main advantages of a GFlows package are:
 
-1. Compared to using Jsonnet's [[Jsonnet Bundler|Templates#jsonnet-bundler]], GFlows Packages are lightweight, not requiring local bundles to be committed to source or any additional tooling.
+1. Compared to using Jsonnet's [[Jsonnet Bundler|Templates#jsonnet-bundler]], GFlows Packages are lightweight, not requiring local bundles to be committed to source control or any additional tooling.
 
 2. YTT lets you list [[individual remote files|Templates#ytt-library-files]], but this means you need to know the structure of the library you're using. If it gets broken up into additional files or files get renamed, then the links you're using in your workflow config will break. GFlows Packages do not require this working knowledge of the package structure.
 
