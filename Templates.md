@@ -39,6 +39,8 @@ This is equivalent to `jsonnet -J path/to/my/lib`.
 
 Note: the local `libs` directory will be automatically added to the library search path.
 
+You can also add specific libs to specific workflows. See the [[Configuration|Configuration]] docs for more options.
+
 ### Remote libraries
 
 #### With GFLows Packages
@@ -102,6 +104,8 @@ templates:
 ```
 
 If you wish to add remote libraries that span multiple files, or to share workflows (not just library files), you may wish to consider using [[GFlows Packages|GFlows-Packages]].
+
+You can also add specific libs to specific workflows. See the [[Configuration|Configuration]] docs for more options.
 
 ## Development Tips
 
