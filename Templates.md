@@ -30,7 +30,8 @@ To add library files or directories to the JPATH, add a `templates.libs` field t
 
 ```yaml
 templates:
-  libs:
+  defaults:
+    libs:
     - path/to/my/lib
 ```
 
@@ -52,8 +53,9 @@ Any additional library paths should be added to the `templates.libs` list in the
 
 ```yaml
 templates:
-  libs:
-  - vendor
+  defaults:
+    libs:
+    - vendor
 ```
 
 ## Ytt
@@ -73,8 +75,9 @@ If you want to add library files (i.e. files which are are used by multiple work
 
 ```yaml
 templates:
-  libs:
-  - my-lib
+  defaults:
+    libs:
+    - my-lib
 ```
 
 For example, given these files and the above config:
@@ -93,8 +96,9 @@ You can also add remote files:
 
 ```yaml
 templates:
-  libs:
-  - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
+  defaults:
+    libs:
+    - https://raw.githubusercontent.com/jbrunton/my-workflows/develop/common.yml
 ```
 
 If you wish to add remote libraries that span multiple files, or to share workflows (not just library files), you may wish to consider using [[GFlows Packages|GFlows-Packages]].
