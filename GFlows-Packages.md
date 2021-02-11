@@ -76,7 +76,7 @@ jobs:
     - uses: actions/checkout@v2
 +   - uses: webfactory/ssh-agent@v0.4.1
 +     with:
-+       ssh-private-key: ${{ secrets.DEPLOY_KEY }}
++       ssh-private-key: ${{ secrets.PRIVATE_DEPLOY_KEY }}
     - uses: jbrunton/setup-gflows@v1
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
