@@ -59,7 +59,7 @@ templates:
     - git@github.com:my-org/my-pkg.git/path/to/package
 ```
 
-If you use SSH for local GitHub access, this should just work for local development. For CI on GitHub, you'll need to configure SSH. A good way to do this is:
+If you use SSH for GitHub access on your dev machine, this should work for development without further changes. For CI on GitHub, you'll need to configure SSH. A good way to do this is:
 
 1. Create read only deploy keys for the repos you need access to.
 2. Add the private SSH key as a secret to the repository you use GFlows in.
