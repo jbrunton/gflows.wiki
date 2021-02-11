@@ -44,6 +44,49 @@ local my_lib = import 'my-lib.libsonnet';
 // etc
 ```
 
+## Git and Private Packages
+
+If you want to use a private repository for your packages, you can list the repository as a dependency:
+
+```yml
+templates:
+  engine: ytt
+  defaults:
+    dependencies:
+    # If the .gflowspkg.json file is in the root of the repo:
+    - git@github.com:my-org/my-pkg.git
+    # If the .gflowspkg.json file is in a subdirectory:
+    - git@github.com:my-org/my-pkg.git/path/to/package
+```
+
+If you use SSH for local GitHub access, this should just work for local development. For CI on GitHub, you'll need to configure SSH. A good way to do this is:
+
+1. Create read only deploy keys for the repos you need access to.
+2. Add the private SSH key as a secret to the repository you use GFlows in.
+3. Use an action such as [webfactory/ssh-agent](https://github.com/marketplace/actions/webfactory-ssh-agent) to configure SSH for the workflow.
+
+For example, if you're using ytt, you might change your `.gflows/workflows/gflows/gflows.yml` template like this:
+
+```diff
+jobs:
+  check_workflows:
+    name: check-workflows
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
++   - uses: webfactory/ssh-agent@v0.4.1
++     with:
++       ssh-private-key: ${{ secrets.DEPLOY_KEY }}
+    - uses: jbrunton/setup-gflows@v1
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+    - name: validate workflows
+      env:
+        GFLOWS_CONFIG: .gflows/config.yml
+      run: ./gflows check
+
+```
+
 ## Examples
 
 * For a Jsonnet example, see [remote-lib-jsonnet](https://github.com/jbrunton/gflows/tree/develop/.gflows/examples/remote-lib-jsonnet).
