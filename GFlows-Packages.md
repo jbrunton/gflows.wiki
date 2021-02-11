@@ -61,8 +61,8 @@ templates:
 
 If you use SSH for GitHub access on your dev machine, this should work for development without further changes. For CI on GitHub, you'll need to configure SSH. A good way to do this is:
 
-1. Create read only deploy keys for the repos you need access to.
-2. Add the private SSH key as a secret to the repository you use GFlows in.
+1. Create a read only deploy key for the repo you need access to.
+2. Add the private SSH key as a secret in the repository you use GFlows in.
 3. Use an action such as [webfactory/ssh-agent](https://github.com/marketplace/actions/webfactory-ssh-agent) to configure SSH for the workflow.
 
 For example, if you're using ytt, you might change your `.gflows/workflows/gflows/gflows.yml` template like this:
